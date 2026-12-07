@@ -27,7 +27,7 @@ Tender chicken, creamy beans and a rich tomato sauce with a gentle warmth from t
 - 250 ml (1 cup) hot water
 - 400 g (14 oz) can whole tomatoes
 - 400 g (14 oz) can cannellini beans, drained
-- 1 sprig rosemary, or ½ tsp dried rosemary
+- 1 sprig rosemary, or 1 tsp dried rosemary
 - 30 ml (2 tbsp) olive oil
 - 1 small handful parsley leaves
 - Bread, warmed, to serve
