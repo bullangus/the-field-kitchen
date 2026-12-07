@@ -7116,7 +7116,7 @@ window.FIELD_KITCHEN_INDEX = [
 "cuisine": "Spanish",
 "category": "Chicken",
 "url": "spanish/chicken/chicken-and-white-bean-stew.html",
-"text": "1 red onion 2 cloves garlic 1 bunch asparagus 1 chicken thigh Salt, to taste 1 tsp gochugaru (Korean chilli flakes) 1 tsp ground coriander 1 tsp ground cumin ½ tsp MSG 1 tsp chicken stock powder 250 ml (1 cup) hot water 400 g (14 oz) can whole tomatoes 400 g (14 oz) can cannellini beans, drained 1 sprig rosemary 30 ml (2 tbsp) olive oil 1 small handful parsley leaves Bread, warmed, to serve Under 30 min red pepper flakes chilli flakes",
+"text": "1 red onion 2 cloves garlic 1 bunch asparagus 1 chicken thigh Salt, to taste 1 tsp gochugaru (Korean chilli flakes) 1 tsp ground coriander 1 tsp ground cumin ½ tsp MSG 1 tsp chicken stock powder 250 ml (1 cup) hot water 400 g (14 oz) can whole tomatoes 400 g (14 oz) can cannellini beans, drained 1 sprig rosemary, or ½ tsp dried rosemary 30 ml (2 tbsp) olive oil 1 small handful parsley leaves Bread, warmed, to serve ½ tsp cayenne pepper Under 30 min red pepper flakes chilli flakes",
 "meta": "Serves 3 · Prep 5 min · Cook 15 min",
 "intro": "A warming one-pot stew for the nights you need something nourishing without the fuss. It's quick and cheap, feeds three, and doubles easily for a big batch for the fridge or freezer.",
 "photo": "",
@@ -7253,7 +7253,7 @@ window.FIELD_KITCHEN_INDEX = [
 "u": "g"
 },
 {
-"t": "1 sprig rosemary",
+"t": "1 sprig rosemary, or ½ tsp dried rosemary",
 "n": "Rosemary",
 "a": "Fruit & veg",
 "s": false,
@@ -7289,7 +7289,22 @@ window.FIELD_KITCHEN_INDEX = [
 "u": null
 }
 ],
-"options": []
+"options": [
+{
+"name": "Make it spicy",
+"ingredients": [
+{
+"t": "½ tsp cayenne pepper",
+"n": "Cayenne pepper",
+"a": "Herbs & spices",
+"s": false,
+"p": "\\bcayenne\\b",
+"q": 0.5,
+"u": "tsp"
+}
+]
+}
+]
 },
 {
 "title": "Thai Beef Salad",
