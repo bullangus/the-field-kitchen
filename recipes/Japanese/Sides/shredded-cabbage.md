@@ -26,4 +26,26 @@ It's the quiet side that makes a plate of tonkatsu feel complete: cool, crisp an
 3. Rinse the shreds under running water, then soak them in iced water for 2–3 minutes, no longer, or they lose their flavour.
 4. Drain well and spin dry in a salad spinner.
 5. Toss the cabbage with the salt and leave it for 10 minutes to soften slightly.
-6. Squeeze out the excess water with your hands, then fluff the shreds apart and pile them beside the Tonkatsu.
+6. Squeeze out the excess water with your hands, then fluff the shreds apart and pile them beside the Tonkatsu. Serve it plain, or drizzled with the dressing from the Topping Options just before serving.
+
+## Topping Options
+
+### Sesame dressing
+
+- 35 g (4 tbsp) toasted white sesame seeds
+- 60 ml (4 tbsp) Kewpie mayonnaise
+- 30 ml (2 tbsp) unseasoned rice vinegar
+- 1 tbsp sugar
+- 10 ml (2 tsp) soy sauce
+- ¼ tsp toasted sesame oil
+
+1. Toast the sesame seeds in a dry frying pan over medium heat for about 3 minutes, holding the pan just above the burner and shaking it the whole time. Take it off the heat as soon as 2–3 seeds start to pop; a few seconds longer and they scorch and turn bitter.
+2. Grind the seeds in a mortar and pestle until coarse and fragrant, stopping while some are still whole. A spice grinder works too, in short pulses.
+3. Add the Kewpie mayonnaise, rice vinegar, sugar, soy sauce and sesame oil to the seeds and mix until combined.
+4. Chill in an airtight jar for at least 20 minutes if you have time, then drizzle over the cabbage just before serving.
+
+## Notes
+
+- The sesame dressing keeps in a jar in the fridge for up to a week. It thickens as it chills, so loosen it with a teaspoon of water and shake before serving.
+- No mortar and pestle? Use tahini in place of the ground seeds, for a smoother dressing.
+- Seasoned rice vinegar already has sugar and salt in it, so use unseasoned. White or white wine vinegar works too, using a little less.

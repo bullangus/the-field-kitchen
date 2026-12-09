@@ -5703,7 +5703,7 @@ window.FIELD_KITCHEN_INDEX = [
 "cuisine": "Japanese",
 "category": "Sides",
 "url": "japanese/sides/shredded-cabbage.html",
-"text": "¼ drum cabbage ½ tsp salt Vegetarian Vegan",
+"text": "¼ drum cabbage ½ tsp salt 35 g (4 tbsp) toasted white sesame seeds 60 ml (4 tbsp) Kewpie mayonnaise 30 ml (2 tbsp) unseasoned rice vinegar 1 tbsp sugar 10 ml (2 tsp) soy sauce ¼ tsp toasted sesame oil Vegetarian Vegan",
 "meta": "Serves 4 · Prep 10 min + 10 min resting",
 "intro": "The mound of fine, feathery cabbage that comes beside almost anything fried in Japan. A quarter of a drum cabbage, shaved on a mandoline, lightly salted and squeezed.",
 "photo": "",
@@ -5745,7 +5745,67 @@ window.FIELD_KITCHEN_INDEX = [
 "u": "tsp"
 }
 ],
-"options": []
+"options": [
+{
+"name": "Sesame dressing",
+"ingredients": [
+{
+"t": "35 g (4 tbsp) toasted white sesame seeds",
+"n": "Sesame seeds",
+"a": "Herbs & spices",
+"s": false,
+"p": "\\bsesame seeds\\b",
+"q": 35.0,
+"u": "g"
+},
+{
+"t": "60 ml (4 tbsp) Kewpie mayonnaise",
+"n": "Kewpie mayonnaise",
+"a": "International foods",
+"s": false,
+"p": "\\bkewpie\\b",
+"q": 60.0,
+"u": "ml"
+},
+{
+"t": "30 ml (2 tbsp) unseasoned rice vinegar",
+"n": "Rice vinegar",
+"a": "International foods",
+"s": false,
+"p": "\\brice vinegar\\b|\\bvinegar\\b",
+"q": 30.0,
+"u": "ml"
+},
+{
+"t": "1 tbsp sugar",
+"n": "Sugar",
+"a": "Baking & eggs",
+"s": true,
+"p": "\\bsugar\\b",
+"q": 3.0,
+"u": "tsp"
+},
+{
+"t": "10 ml (2 tsp) soy sauce",
+"n": "Soy sauce",
+"a": "International foods",
+"s": false,
+"p": "\\bsoy sauce\\b|\\bsoy\\b",
+"q": 10.0,
+"u": "ml"
+},
+{
+"t": "¼ tsp toasted sesame oil",
+"n": "Sesame oil",
+"a": "International foods",
+"s": false,
+"p": "\\bsesame oil\\b",
+"q": 0.25,
+"u": "tsp"
+}
+]
+}
+]
 },
 {
 "title": "Chicken Avocado Nigiri",
