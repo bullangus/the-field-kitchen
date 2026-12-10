@@ -138,6 +138,7 @@ NAV_ICONS = {
     "plus": '<path d="M12 5v14M5 12h14"/>',
     "box": '<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 5h18v3H3zM10 12h4"/>',
     "calendar": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    "share": '<path d="M8 9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/><path d="M12 14V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/>',
     "heart": '<path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.9a4.3 4.3 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/>',
     "dots": '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
     "home": '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/>',
@@ -1159,6 +1160,7 @@ def recipe_page_html(book, r, prev, nxt):
         <button type="button" class="pill pill-solid start-cooking" hidden>{svg_icon("play")}Start cooking</button>
         <button type="button" class="pill pill-outline add-to-list" hidden>{svg_icon("plus")}Add to shopping list</button>
         <button type="button" class="pill pill-outline pill-icon fav-toggle" aria-pressed="false" aria-label="Add to favourites" hidden>{svg_icon("heart")}</button>
+        <button type="button" class="pill pill-outline pill-icon share-recipe" aria-label="Share this recipe" hidden>{svg_icon("share")}</button>
       </div>
     </div>
     {photo}

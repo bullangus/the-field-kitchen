@@ -89,7 +89,8 @@ templates/home.js                home: random "Why not cook…" tile, "Cook toni
                                  (styles in NOT_MEALS in build.py, like Sides, are left out),
                                  "Your kitchen" (favourites and recently opened)
 templates/recipe.js              recipe pages: tick-offs, ingredient highlighting, scaler, phone
-                                 tabs, add to shopping list, favourite heart, cooked count, topping
+                                 tabs, add to shopping list, favourite heart, share (the phone's share
+                                 sheet, or copy the link elsewhere), cooked count, topping
                                  options, step-by-step view with step tracker, timers and voice
 templates/tools.js               shopping list and "What can I cook?" pages
 templates/sw.js                  offline cache; build.py fills in the file list and version

@@ -338,6 +338,27 @@
     syncOptions();
   }
 
+  // ---- Share: the phone's share sheet where there is one, otherwise copy the link ----
+  var shareButton = page.querySelector(".share-recipe");
+  if (shareButton && (navigator.share || (navigator.clipboard && window.isSecureContext))) {
+    shareButton.hidden = false;
+    var link = location.href.split("#")[0].split("?")[0];
+    var title = (page.querySelector("h1") || document).textContent.trim();
+    var copiedTimer;
+    shareButton.addEventListener("click", function () {
+      if (navigator.share) { navigator.share({ title: title, url: link }).catch(function () {}); return; }
+      navigator.clipboard.writeText(link).then(function () {
+        shareButton.classList.add("copied");
+        shareButton.setAttribute("aria-label", "Link copied");
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(function () {
+          shareButton.classList.remove("copied");
+          shareButton.setAttribute("aria-label", "Share this recipe");
+        }, 2000);
+      });
+    });
+  }
+
   // ---- Favourite, and how often we've cooked it (both kept in this browser) ----
   var favButton = page.querySelector(".fav-toggle");
   var syncFav = function () {

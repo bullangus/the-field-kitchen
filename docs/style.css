@@ -368,6 +368,10 @@ main.wide { max-width: 72rem; padding-top: 1.5rem; }
 .page-hero .eyebrow svg { width: 1rem; height: 1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
 .hero-actions[hidden] { display: none; }
+/* "Link copied" shows as a small label under the share button for a moment. */
+.share-recipe { position: relative; }
+.share-recipe.copied::after { content: "Link copied"; position: absolute; top: calc(100% + 0.35rem); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-family: var(--typewriter); font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--ink); color: var(--paper); }
 
 /* Cuisine page: coloured header with the drawn icon, then recipe cards by style */
 .cuisine-hero {
@@ -1123,7 +1127,7 @@ li.done > .step-num { background: var(--accent); color: var(--paper); }
   .fact strong { font-size: 0.93rem; }
   .recipe-hero .hero-actions { flex-wrap: nowrap; gap: 0.45rem; margin-top: 0.9rem; }
   .recipe-hero .hero-actions .pill { flex: 1 1 0; justify-content: center; white-space: nowrap; padding-inline: 0.5rem; }
-  .recipe-hero .hero-actions .fav-toggle { flex: 0 0 auto; }
+  .recipe-hero .hero-actions .fav-toggle, .recipe-hero .hero-actions .share-recipe { flex: 0 0 auto; }
 }
 
 /* Step-by-step cooking view (recipe.js) */
