@@ -147,6 +147,7 @@ INGREDIENTS = [
     (r"\bsake\b", "Cooking sake", WORLD, False),
     (r"\bshaoxing\b|\brice wine\b", "Shaoxing wine", WORLD, False),
     (r"\bmirin\b", "Mirin", WORLD, False),
+    (r"\bwhite wine\b", "White wine", LIQUOR, False),
     (r"\bred wine\b", "Red wine", LIQUOR, False),
     # Meat and seafood.
     (r"\bsnapper\b|\bwhole fish\b", "Whole snapper", MEAT, False),
@@ -193,6 +194,7 @@ INGREDIENTS = [
     (r"\bflour\b", "Plain flour", BAKING, False),
     (r"\bcob loa(f|ves)\b|\bcobs?\b", "Small cob loaves", BAKERY, False),
     (r"\bnaan\b", "Naan bread", BAKERY, False),
+    (r"\bbaguettes?\b", "White baguettes", BAKERY, False),
     (r"\bbread\b", "Bread", BAKERY, False),
     # Dairy and eggs.
     (r"\beggs?\b", "Eggs", BAKING, False),
@@ -255,6 +257,7 @@ INGREDIENTS = [
     (r"\bchillies\b|\bchilli\b", "Fresh red chillies", PRODUCE, False),
     (r"\bjalape", "Jalapeño", PRODUCE, False),
     (r"\bcarrots?\b", "Carrots", PRODUCE, False),
+    (r"\bleeks?\b", "Leeks", PRODUCE, False),
     (r"\bcelery\b", "Celery", PRODUCE, False),
     (r"\bcucumber\b", "Cucumber", PRODUCE, False),
     (r"\basparagus\b", "Asparagus", PRODUCE, False),
@@ -532,7 +535,7 @@ ALCOHOL_RX = r"wine(?! vinegar)|sake|mirin|cointreau|marnier"
 # matched on what they usually contain (curry paste on shrimp paste, oyster sauce on wheat
 # and soy), so the page also tells readers to check labels.
 AVOID = (
-    ("Gluten", r"^(plain|self-raising|bread|tipo 00) flour$|\bbread\b|loaves|naan|shokupan|panko|spaghetti|fettuccine|"
+    ("Gluten", r"^(plain|self-raising|bread|tipo 00) flour$|\bbread\b|loaves|naan|shokupan|baguette|panko|spaghetti|fettuccine|"
                r"risoni|cavatappi|fusilli|fileja|ravioli|lasagne|egg noodles|ramen|ramyun|wrappers|soy sauce|"
                r"oyster sauce|golden curry|worcestershire|stock cubes|stock powder|gravox|shaoxing|taco kit|jam rolls|"
                r"tonkatsu sauce|black vinegar|crumbed|schnitzel|pies|dumplings|pizza|wraps|burger buns|vegie burger"),
