@@ -2,7 +2,7 @@
 // every file in docs/, so the whole book is saved on first visit. Pages are
 // fetched fresh when online (so new recipes show up) and fall back to the saved
 // copy when offline; a new build changes VERSION and replaces the old copy.
-var VERSION = "4154a2f8a679";
+var VERSION = "d85ba63bcb29";
 var CACHE = "field-kitchen-" + VERSION;
 var FILES = [
   "./",
@@ -13,6 +13,7 @@ var FILES = [
   "american/salads/caesar-salad.html",
   "australian/index.html",
   "australian/pork/maple-orange-glazed-ham.html",
+  "australian/salads/honey-roast-pumpkin-salad.html",
   "australian/seafood/barbecued-whole-snapper.html",
   "australian/seafood/honey-glazed-salmon.html",
   "australian/sides/christmas-stuffing.html",

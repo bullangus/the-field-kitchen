@@ -15,6 +15,7 @@
 
 ### Australian
 - **Pork:** [Maple Orange Glazed Ham](recipes/Australian/Pork/maple-orange-glazed-ham.md)
+- **Salads:** [Honey Roast Pumpkin Salad](recipes/Australian/Salads/honey-roast-pumpkin-salad.md)
 - **Seafood:** [Barbecued Snapper](recipes/Australian/Seafood/barbecued-whole-snapper.md), [Honey Glazed Salmon](recipes/Australian/Seafood/honey-glazed-salmon.md)
 - **Sides:** [Christmas Stuffing](recipes/Australian/Sides/christmas-stuffing.md), [Nan's Christmas Pasta Salad](recipes/Australian/Sides/nans-christmas-pasta-salad.md)
 
@@ -67,7 +68,7 @@
 - **Beef:** [Thai Beef Salad](recipes/Thai/Beef/thai-beef-salad.md)
 - **Chicken:** [Satay Chicken](recipes/Thai/Chicken/satay-chicken.md), [Yellow Curry](recipes/Thai/Chicken/yellow-curry.md)
 
-_55 recipes._
+_56 recipes._
 <!-- CONTENTS:END -->
 
 ## How it's organised

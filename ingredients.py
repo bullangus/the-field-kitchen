@@ -130,6 +130,7 @@ INGREDIENTS = [
     (r"\bmsg\b", "MSG", WORLD, True),
     (r"\bbicarb(onate)?\b|\bbaking soda\b", "Bicarb soda", BAKING, False),
     (r"\bdesiccated coconut\b", "Desiccated coconut", BAKING, False),
+    (r"\bpine nuts?\b", "Pine nuts", BAKING, False),
     (r"\bcashew", "Cashew nuts", BAKING, False),
     (r"\byeast\b", "Dried yeast", BAKING, False),
     # Oils and vinegars (before avocado, sesame and peanut).
@@ -211,6 +212,7 @@ INGREDIENTS = [
     (r"\bpecorino\b", "Pecorino", DELI, False),
     (r"\bparmesan\b|\bparmigiano\b", "Parmesan", DELI, False),
     (r"\bpaneer\b", "Paneer", DAIRY, False),
+    (r"\bfeta\b", "Feta", DAIRY, False),
     (r"\bcheese\b", "Grated cheese", DAIRY, False),
     # Spices (seeds and ground before the fresh herb; garlic powder before garlic).
     (r"\bcoriander seeds\b", "Coriander seeds", SPICES, False),
@@ -263,6 +265,8 @@ INGREDIENTS = [
     (r"\basparagus\b", "Asparagus", PRODUCE, False),
     (r"\bpeas and corn\b", "Frozen peas and corn", FROZEN, False),
     (r"\bfrozen peas\b", "Frozen peas", FROZEN, False),
+    (r"\bpumpkin\b", "Butternut pumpkin", PRODUCE, False),
+    (r"\brocket\b", "Baby rocket", PRODUCE, False),
     (r"\bspinach\b", "Baby spinach", PRODUCE, False),
     (r"\bcos\b", "Cos lettuce", PRODUCE, False),
     (r"\bdrum cabbage\b", "Drum cabbage", PRODUCE, False),
@@ -527,7 +531,7 @@ MEAT_RX = (r"chicken stock|chicken|beef|steak|pork|bacon|guanciale|nduja|\bham\b
            r"meat pies|dumplings|ramyun|jelly|gelatine")
 PORK_RX = r"pork|bacon|guanciale|nduja|\bham\b|kabana|(?<!beef )sausage|dumplings|jelly|gelatine"
 SHELLFISH_RX = r"oyster sauce|prawn|shrimp|crab|mussel|laksa paste|curry paste"
-DAIRY_RX = (r"(?<!peanut )\bbutter\b|cream|(?<!coconut )milk|cheese|cheddar|mozzarella|parmesan|pecorino|paneer|"
+DAIRY_RX = (r"(?<!peanut )\bbutter\b|cream|(?<!coconut )milk|cheese|cheddar|feta|mozzarella|parmesan|pecorino|paneer|"
             r"yoghurt|naan|ravioli|caesar dressing|custard|pizza|korma|flake chocolate")
 ALCOHOL_RX = r"wine(?! vinegar)|sake|mirin|cointreau|marnier"
 # "Leave out" choices on the week plans page, matched (ignoring case) against each
@@ -543,7 +547,7 @@ AVOID = (
     ("Eggs", r"\beggs?\b|mayonnaise|egg noodles|ravioli|lasagne sheets|caesar dressing|coleslaw|tartare|schnitzel|"
              r"wonton|thousand island"),
     ("Peanuts", r"peanut"),
-    ("Tree nuts", r"cashew|almond|walnut|pecan|pistachio|hazelnut|pesto"),
+    ("Tree nuts", r"cashew|pine nut|almond|walnut|pecan|pistachio|hazelnut|pesto"),
     ("Sesame", r"sesame|tahini|hummus|falafel|shichimi"),
     ("Soy", r"\bsoy\b|golden curry|chilli crisp|tofu|miso|oyster sauce|ramyun|dumplings|vegie burger"),
     ("Fish", r"fish|snapper|salmon|worcestershire|caesar dressing|dashi|anchov"),
