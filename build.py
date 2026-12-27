@@ -55,6 +55,11 @@ SEARCH_INDEX = "search-index.js"
 WORLD_DOTS = "world-dots.json"
 MANIFEST = "manifest.webmanifest"
 SERVICE_WORKER = "sw.js"
+# Upvotes and comments on recipe pages (supabase/setup.sql). Both are public by design: the
+# database only lets visitors vote and post comments that stay hidden until approved. Leave
+# either empty and recipe pages carry no votes or comments.
+FEEDBACK_URL = ""  # Supabase Project URL, e.g. https://abcd1234.supabase.co
+FEEDBACK_KEY = ""  # its publishable (or legacy anon) key
 PHOTO_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
 PHOTO_WARN_BYTES = 1_500_000
 RECENT_COUNT = 5
@@ -139,6 +144,7 @@ NAV_ICONS = {
     "box": '<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 5h18v3H3zM10 12h4"/>',
     "calendar": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     "share": '<path d="M8 9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1"/><path d="M12 14V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/>',
+    "thumb": '<path d="M7 11v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3a4 4 0 0 0 4-4V6a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1-2 2h-7a3 3 0 0 1-3-3"/>',
     "heart": '<path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.9a4.3 4.3 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/>',
     "dots": '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
     "home": '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/>',
@@ -603,6 +609,20 @@ def search_index(book, basics):
                      "maxWeekMinutes": PLAN_MAX_WEEK_MINUTES, "kidPortion": PLAN_KID_PORTION, "lunchSaving": list(LUNCH_SAVING)}}
     return ("window.FIELD_KITCHEN_INDEX = " + json.dumps(entries, ensure_ascii=False, indent=0) + ";\n"
             "window.FIELD_KITCHEN_SHOP = " + json.dumps(shop, ensure_ascii=False) + ";\n")
+
+
+# Shown by recipe.js once the comments load, so a page that can't reach Supabase shows nothing.
+COMMENTS_HTML = """<section class="comments" hidden>
+    <h2>Comments</h2>
+    <ol class="comment-list"></ol>
+    <form class="comment-form">
+      <label>Name<input name="name" maxlength="60" autocomplete="name" required></label>
+      <label>Comment<textarea name="body" maxlength="1000" rows="3" required></textarea></label>
+      <input name="website" class="comment-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="pill pill-outline">Post comment</button>
+      <p class="comment-status" role="status"></p>
+    </form>
+  </section>"""
 
 
 def svg_icon(name, css=""):
@@ -1145,8 +1165,12 @@ def recipe_page_html(book, r, prev, nxt):
         pager.append(f'<a class="prev" href="{root}{prev["url"]}"><span>Previous</span>{html.escape(prev["title"])}</a>')
     if nxt:
         pager.append(f'<a class="next" href="{root}{nxt["url"]}"><span>Next</span>{html.escape(nxt["title"])}</a>')
+    feedback_attrs = ""
+    if FEEDBACK_URL and FEEDBACK_KEY and not r.get("basic"):
+        feedback_attrs = (f' data-feedback="{html.escape(FEEDBACK_URL.rstrip("/"))}"'
+                          f' data-feedback-key="{html.escape(FEEDBACK_KEY)}"')
     content = f"""<div class="read-progress" aria-hidden="true"></div>
-<article class="recipe-page" data-url="{r['url']}">
+<article class="recipe-page" data-url="{r['url']}"{feedback_attrs}>
   <header class="recipe-hero tone-{r['tone']}{' has-photo' if photo else ''}">
     {cuisine_art(r["cuisine"], "hero-art")}
     <div class="hero-text">
@@ -1161,6 +1185,7 @@ def recipe_page_html(book, r, prev, nxt):
         <button type="button" class="pill pill-outline add-to-list" hidden>{svg_icon("plus")}Add to shopping list</button>
         <button type="button" class="pill pill-outline pill-icon fav-toggle" aria-pressed="false" aria-label="Add to favourites" hidden>{svg_icon("heart")}</button>
         <button type="button" class="pill pill-outline pill-icon share-recipe" aria-label="Share this recipe" hidden>{svg_icon("share")}</button>
+        {'<button type="button" class="pill pill-outline upvote" aria-pressed="false" hidden>' + svg_icon("thumb") + '<span class="upvote-count">0</span></button>' if feedback_attrs else ""}
       </div>
     </div>
     {photo}
@@ -1184,6 +1209,7 @@ def recipe_page_html(book, r, prev, nxt):
   {link_mentions(notes_panel(parts.get("Notes"), r.get("leftovers", "")), r, xref)}
   {related_html(r, root)}
   {source_html(r)}
+  {COMMENTS_HTML if feedback_attrs else ""}
 </article>
 <nav class="pager" aria-label="More recipes">{"".join(pager)}</nav>
 <script src="{root}{RECIPE_SCRIPT}" defer></script>"""

@@ -305,7 +305,7 @@ h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600
 @media (prefers-reduced-motion: no-preference) {
   .pill:active, .chip:active, .scaler button:active, .tabbar a:active, .tabbar button:active { transform: scale(0.96); }
   .chip, .scaler button { transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; }
-  li.done > .tick, li.done > .step-num, .fav-toggle.pop svg { animation: fk-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  li.done > .tick, li.done > .step-num, .fav-toggle.pop svg, .upvote.pop svg { animation: fk-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1); }
   li > .ing-text, li > .step-text { transition: opacity 0.25s ease, color 0.15s ease; }
   @supports (animation-timeline: scroll()) {
     .recipe-hero .hero-art { animation: fk-art linear both; animation-timeline: scroll(root); animation-range: 0 28rem; }
@@ -946,7 +946,7 @@ a.tag:hover, a.tag:focus-visible, .tag[data-filter-tag]:hover, .tag[data-filter-
 .list-more-menu .names-pick button { width: auto; padding: 0.25rem 0.5rem; font-size: 0.72rem; color: var(--muted); }
 .list-more-menu .names-pick button[aria-checked="true"] { color: var(--paper); }
 .list-more-names { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0.4rem 0.45rem 0.75rem; font-size: 0.9rem; color: var(--muted); }
-.ingredients-panel h2, .method-panel h2, .options h2, .notes-panel h2 {
+.ingredients-panel h2, .method-panel h2, .options h2, .notes-panel h2, .comments h2 {
   font-family: var(--typewriter); font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--accent); margin: 0 0 0.75rem;
 }
@@ -1062,6 +1062,31 @@ li.done > .step-num { background: var(--accent); color: var(--paper); }
 .changes time { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
 .changes p { margin: 0.15rem 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem; line-height: 1.35; }
 .source { font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+/* Upvotes and comments (recipe.js, Supabase). */
+.upvote[hidden], .comments[hidden] { display: none; }
+.upvote { gap: 0.4rem; font-variant-numeric: tabular-nums; }
+.upvote[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.upvote[aria-pressed="true"] svg { fill: color-mix(in srgb, currentColor 22%, transparent); }
+.comments { margin-top: 2.5rem; max-width: 44rem; }
+.comment-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.comment-list:empty { display: none; }
+.comment-list li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+.comment-list li:last-child { border-bottom: 1px solid var(--rule); }
+.comment-head { display: flex; gap: 0.75rem; align-items: baseline; margin: 0 0 0.25rem; }
+.comment-head time { font-family: var(--typewriter); font-size: 0.75rem; color: var(--muted); }
+.comment-list li > p:last-child { margin: 0; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.comment-form { display: grid; gap: 0.75rem; justify-items: start; }
+.comment-form label { display: grid; gap: 0.3rem; width: 100%; font-size: 0.9rem; font-weight: 600; }
+.comment-form input, .comment-form textarea {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--field); border: 1px solid var(--rule);
+  border-radius: 12px; padding: 0.6rem 0.8rem; min-height: 44px; width: 100%; box-sizing: border-box;
+}
+.comment-form input { max-width: 20rem; }
+.comment-form textarea { resize: vertical; }
+.comment-form input:focus, .comment-form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.comment-form .comment-trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.comment-status { margin: 0; font-size: 0.9rem; font-style: italic; color: var(--muted); }
+.comment-status:empty { display: none; }
 /* "Goes well with": recipes that belong on the same table (build.py, `goes with:`). */
 .related { margin-top: 2.5rem; }
 .related h2 {
@@ -1127,7 +1152,11 @@ li.done > .step-num { background: var(--accent); color: var(--paper); }
   .fact strong { font-size: 0.93rem; }
   .recipe-hero .hero-actions { flex-wrap: nowrap; gap: 0.45rem; margin-top: 0.9rem; }
   .recipe-hero .hero-actions .pill { flex: 1 1 0; justify-content: center; white-space: nowrap; padding-inline: 0.5rem; }
-  .recipe-hero .hero-actions .fav-toggle, .recipe-hero .hero-actions .share-recipe { flex: 0 0 auto; }
+  .recipe-hero .hero-actions .fav-toggle, .recipe-hero .hero-actions .share-recipe,
+  .recipe-hero .hero-actions .upvote { flex: 0 0 auto; }
+  /* With the upvote there are five: the two main actions get their own row. */
+  .recipe-hero .hero-actions:has(.upvote:not([hidden])) { flex-wrap: wrap; }
+  .recipe-hero .hero-actions:has(.upvote:not([hidden])) :is(.start-cooking, .add-to-list) { flex-basis: calc(50% - 0.25rem); }
 }
 
 /* Step-by-step cooking view (recipe.js) */
@@ -1600,7 +1629,7 @@ html.cooking { overflow: hidden; }
   }
   @page { margin: 18mm 16mm 20mm; }
   .site-nav, .pager, .print-link, .print-intro, .search, .read-progress, .recipe-tabs, .hero-actions,
-  .timer-tray, .cook-view, .palette, .hero-art, .panel-hint, .scale-note, .chips, .list-actions, .list-add, .tabbar, .cook-fab, .names-pick { display: none !important; }
+  .timer-tray, .cook-view, .palette, .hero-art, .panel-hint, .scale-note, .chips, .list-actions, .list-add, .tabbar, .cook-fab, .names-pick, .comments { display: none !important; }
   /* Only the printed book keeps the footer, as a colophon on its own last page. */
   .site-footer { display: none; }
   .site-footer.colophon { display: block; break-before: page; background: none; border: 0; margin: 0; padding-top: 90mm; }

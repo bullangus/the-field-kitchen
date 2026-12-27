@@ -84,3 +84,12 @@ basics/
 ```
 
 Each recipe is one Markdown file using [templates/recipe.md](templates/recipe.md). To add a photo, drop it in [photos/](photos/README.md) named after the recipe file (e.g. `photos/lasagne.jpg`). `python build.py` regenerates the contents above and the whole website in `docs/` (one page per cuisine and recipe, plus the printable `book.html`). Don't edit either of those by hand.
+
+## Upvotes and comments
+
+Recipe pages can show an upvote button and comments, stored in a free [Supabase](https://supabase.com) project. To turn them on:
+
+1. Create a Supabase project, open its SQL Editor, paste in [supabase/setup.sql](supabase/setup.sql) and run it.
+2. From the project's Connect dialog (or Settings, API Keys), copy the Project URL and the publishable key into `FEEDBACK_URL` and `FEEDBACK_KEY` at the top of `build.py`, then rebuild and push.
+
+New comments wait for approval: in the Table Editor, open `recipe_comments` and tick `approved` to show one, or delete the row.

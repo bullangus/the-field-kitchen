@@ -393,6 +393,89 @@
   }
   showCooked();
 
+  // ---- Upvotes and comments (Supabase, set up by supabase/setup.sql) ----
+  // build.py only adds the project's address when FEEDBACK_URL is set; if Supabase can't be
+  // reached the button and comments simply stay hidden.
+  (function () {
+    var api = page.getAttribute("data-feedback"), key = page.getAttribute("data-feedback-key");
+    if (!api || !key || !window.fetch) return;
+    var recipe = url.split("/").pop().replace(/\.html$/, "");
+    var headers = { apikey: key, "Content-Type": "application/json" };
+    if (key.indexOf("eyJ") === 0) headers.Authorization = "Bearer " + key;  // legacy anon keys are JWTs
+    function call(path, body, prefer) {
+      var h = Object.assign({}, headers);
+      if (prefer) h.Prefer = prefer;
+      return fetch(api + "/rest/v1/" + path, { method: body ? "POST" : "GET", headers: h, body: body && JSON.stringify(body) })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Supabase " + res.status);
+          return res.status === 200 ? res.json() : null;
+        });
+    }
+    // One vote per browser: a random id kept here and sent with each vote.
+    var voter = stored("fk-voter", "");
+    if (!/^[0-9a-f-]{36}$/.test(voter)) {
+      voter = crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) {
+        return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16);
+      });
+      store("fk-voter", voter);
+    }
+
+    var vote = page.querySelector(".upvote"), count = vote.querySelector(".upvote-count");
+    function showVotes(v) {
+      count.textContent = v.votes;
+      vote.setAttribute("aria-pressed", String(v.mine));
+      vote.setAttribute("aria-label", (v.mine ? "Take back your upvote" : "Upvote this recipe") + ", " + v.votes + (v.votes === 1 ? " vote" : " votes"));
+      vote.hidden = false;
+    }
+    call("rpc/recipe_votes_get", { p_recipe: recipe, p_voter: voter }).then(showVotes).catch(function () {});
+    vote.addEventListener("click", function () {
+      var on = vote.getAttribute("aria-pressed") !== "true", n = Number(count.textContent);
+      var before = { votes: n, mine: !on };
+      showVotes({ votes: n + (on ? 1 : -1), mine: on });
+      if (on) { vote.classList.remove("pop"); void vote.offsetWidth; vote.classList.add("pop"); }
+      vote.disabled = true;
+      call("rpc/recipe_votes_set", { p_recipe: recipe, p_voter: voter, p_on: on })
+        .then(showVotes, function () { showVotes(before); })
+        .then(function () { vote.disabled = false; });
+    });
+
+    var box = page.querySelector(".comments"), list = box.querySelector(".comment-list");
+    var form = box.querySelector(".comment-form"), status = box.querySelector(".comment-status");
+    function addComment(c) {
+      var li = document.createElement("li"), head = document.createElement("p"), who = document.createElement("strong");
+      var when = document.createElement("time"), body = document.createElement("p");
+      who.textContent = c.name;
+      when.dateTime = c.created_at;
+      when.textContent = new Date(c.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+      body.textContent = c.body;
+      head.className = "comment-head";
+      head.append(who, when);
+      li.append(head, body);
+      list.append(li);
+    }
+    call("recipe_comments?recipe=eq." + encodeURIComponent(recipe) + "&select=name,body,created_at&order=created_at.asc")
+      .then(function (rows) { rows.forEach(addComment); box.hidden = false; })
+      .catch(function () {});
+    form.elements.name.value = stored("fk-commenter", "");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim(), text = form.elements.body.value.trim();
+      if (!name || !text) return;
+      var done = function () {
+        form.elements.body.value = "";
+        status.textContent = "Thanks. It will show here once it's approved.";
+      };
+      if (form.elements.website.value) { done(); return; }  // filled in only by spam bots
+      store("fk-commenter", name);
+      var button = form.querySelector("button");
+      button.disabled = true;
+      status.textContent = "";
+      call("recipe_comments", { recipe: recipe, name: name, body: text }, "return=minimal")
+        .then(done, function () { status.textContent = "Couldn't post that. Try again in a moment."; })
+        .then(function () { button.disabled = false; });
+    });
+  })();
+
   // ---- Timers ----
   var tray = null;
   var timers = [];

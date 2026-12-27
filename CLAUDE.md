@@ -69,6 +69,7 @@ Notes are only for things a cook would find useful: substitutions, storage and r
 ```
 recipes/<Cuisine>/<Style>/*.md   one file per recipe (files starting with _ are skipped)
 basics/*.md                      supermarket shortcuts (see "Basics" below)
+supabase/setup.sql               upvotes and comments database (see "Upvotes and comments")
 photos/<recipe-file-name>.jpg    optional photo per recipe, matched by file name (see photos/README.md)
 build.py                         generates everything in docs/ (standard library only). Tables to
                                  extend as the book grows: CUISINE_ART (Tabler icons, MIT),
@@ -90,7 +91,7 @@ templates/home.js                home: random "Why not cook…" tile, "Cook toni
                                  "Your kitchen" (favourites and recently opened)
 templates/recipe.js              recipe pages: tick-offs, ingredient highlighting, scaler, phone
                                  tabs, add to shopping list, favourite heart, share (the phone's share
-                                 sheet, or copy the link elsewhere), cooked count, topping
+                                 sheet, or copy the link elsewhere), cooked count, upvotes and comments, topping
                                  options, step-by-step view with step tracker, timers and voice
 templates/tools.js               shopping list and "What can I cook?" pages
 templates/sw.js                  offline cache; build.py fills in the file list and version
@@ -164,6 +165,10 @@ Recipes whose leftovers keep (not "Best eaten fresh") get a Leftovers counter be
 The home page ends with a signed footer (by Angus Field, `AUTHOR` in build.py), which becomes the closing colophon page of the printed book; other pages carry a one-line version. Every site page has a sticky nav bar (home, a Cuisines dropdown, What can I cook?, Print, the shopping list basket, light/dark toggle; below 1100px the links fold into a menu panel, with a search icon beside it). Phones also get a fixed bottom bar (Home, Plans, Cook, List; search is the magnifier in the top bar), and recipe pages a floating "Start cooking" button once the header scrolls away. Stylesheet and script links carry a `?v=` content hash (build.py) so a new page never loads with stale styling. The search box ("/" focuses it) matches every word typed against titles, cuisines, styles, tags (Vegan, Under 30 min, Basic…) and ingredients. The home page figures (recipes, cuisines, quick dinners) are links. Page titles carry a `view-transition-name` so they glide between pages; motion is off for readers who prefer reduced motion. Cuisines, styles and recipes are ordered alphabetically; previous/next follows that same order. In `book.html` each cuisine gets a divider page and in print every recipe starts on a new page; the nav and pager are hidden in print. Never hand-edit anything in `docs/` or the README contents block. Change the recipe files or the templates and rebuild.
 
 ---
+
+## Upvotes and comments
+
+Recipe pages (not basics) get an upvote button beside share and a Comments section after the notes, stored in Supabase. `FEEDBACK_URL` and `FEEDBACK_KEY` in build.py hold the project URL and its publishable key; both are public by design, and `supabase/setup.sql` limits visitors to voting (one per browser, via `recipe_votes_get` / `recipe_votes_set`), posting comments, and reading approved ones. New comments stay hidden until the owner ticks `approved` in the Supabase Table Editor (`recipe_comments`); deleting the row removes one. Votes and comments are keyed by the recipe's file name, so renaming a file starts it afresh. If either constant is empty, or Supabase can't be reached, nothing shows. They never appear in print or the book.
 
 ## Field journal theme
 
