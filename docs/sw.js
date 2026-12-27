@@ -2,7 +2,7 @@
 // every file in docs/, so the whole book is saved on first visit. Pages are
 // fetched fresh when online (so new recipes show up) and fall back to the saved
 // copy when offline; a new build changes VERSION and replaces the old copy.
-var VERSION = "d85ba63bcb29";
+var VERSION = "8c3238cf84fe";
 var CACHE = "field-kitchen-" + VERSION;
 var FILES = [
   "./",
@@ -50,6 +50,7 @@ var FILES = [
   "chinese/noodles/chilli-oil-noodles.html",
   "chinese/noodles/crispy-chilli-bacon-noodles.html",
   "chinese/pork/dumpling-lasagna.html",
+  "chinese/rice/sambal-belacan-fried-rice.html",
   "cook.html",
   "fonts/cormorant-garamond-normal-latin-ext.woff2",
   "fonts/cormorant-garamond-normal-latin.woff2",

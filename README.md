@@ -32,6 +32,7 @@
 - **Chicken:** [Dry Chilli Chicken](recipes/Chinese/Chicken/dry-chilli-chicken.md), [Salt & Pepper Wings](recipes/Chinese/Chicken/salt-and-pepper-wings.md)
 - **Noodles:** [Chilli Bacon Noodles](recipes/Chinese/Noodles/crispy-chilli-bacon-noodles.md), [Chilli Oil Noodles](recipes/Chinese/Noodles/chilli-oil-noodles.md)
 - **Pork:** [Dumpling Lasagna](recipes/Chinese/Pork/dumpling-lasagna.md)
+- **Rice:** [Sambal Belacan Fried Rice](recipes/Chinese/Rice/sambal-belacan-fried-rice.md)
 
 ### Greek
 - **Sides:** [Yoghurt Sauce](recipes/Greek/Sides/greek-yoghurt-sauce.md)
@@ -68,7 +69,7 @@
 - **Beef:** [Thai Beef Salad](recipes/Thai/Beef/thai-beef-salad.md)
 - **Chicken:** [Satay Chicken](recipes/Thai/Chicken/satay-chicken.md), [Yellow Curry](recipes/Thai/Chicken/yellow-curry.md)
 
-_56 recipes._
+_57 recipes._
 <!-- CONTENTS:END -->
 
 ## How it's organised

@@ -34,6 +34,7 @@ INGREDIENTS = [
     (r"\bsweet chilli sauce\b", "Sweet chilli sauce", SAUCES, False),
     (r"\bchilli crisp\b", "Chilli crisp", WORLD, False),
     (r"\bsriracha\b|\bhot sauce\b", "Hot sauce", SAUCES, False),
+    (r"\bsambal belacan\b|\bsambal\b", "Sambal belacan", WORLD, False),
     (r"\bdark soy\b", "Dark soy sauce", WORLD, False),
     (r"\bsoy sauce\b", "Soy sauce", WORLD, False),
     (r"\boyster sauce\b", "Oyster sauce", WORLD, False),
@@ -530,7 +531,7 @@ PACKS = [
 MEAT_RX = (r"chicken stock|chicken|beef|steak|pork|bacon|guanciale|nduja|\bham\b|kabana|sausage|lamb|duck|dripping|"
            r"meat pies|dumplings|ramyun|jelly|gelatine")
 PORK_RX = r"pork|bacon|guanciale|nduja|\bham\b|kabana|(?<!beef )sausage|dumplings|jelly|gelatine"
-SHELLFISH_RX = r"oyster sauce|prawn|shrimp|crab|mussel|laksa paste|curry paste"
+SHELLFISH_RX = r"oyster sauce|prawn|shrimp|sambal belacan|crab|mussel|laksa paste|curry paste"
 DAIRY_RX = (r"(?<!peanut )\bbutter\b|cream|(?<!coconut )milk|cheese|cheddar|feta|mozzarella|parmesan|pecorino|paneer|"
             r"yoghurt|naan|ravioli|caesar dressing|custard|pizza|korma|flake chocolate")
 ALCOHOL_RX = r"wine(?! vinegar)|sake|mirin|cointreau|marnier"
