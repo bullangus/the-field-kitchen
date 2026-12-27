@@ -240,6 +240,7 @@ INGREDIENTS = [
     (r"\bfennel\b", "Fennel pollen or seeds", SPICES, False),
     (r"\bsesame seeds\b", "Sesame seeds", SPICES, False),
     (r"\bsalt\b", "Salt", SPICES, True),
+    (r"\bwhite pepper\b", "Ground white pepper", SPICES, False),
     (r"\bpepper(corns)?\b", "Pepper", SPICES, True),
     # Fruit and veg (specific before general).
     (r"\bspring onions?\b|\bgreen onions?\b|\bscallions?\b", "Spring onions", PRODUCE, False),
