@@ -18,10 +18,10 @@ It's what the last of the Maple Orange Glazed Ham is for, diced and caramelised 
 
 - 45 ml (3 tbsp) neutral oil
 - 140 g (1 cup) frozen peas and corn
-- 3 spring onions, thinly sliced, whites and greens kept separate
+- 2 spring onions, thinly sliced, whites and greens kept separate
 - 2 carrots, finely diced
 - 200 g leftover Christmas ham, diced
-- 2 eggs, beaten
+- 3 eggs, beaten
 - 3–4 cloves garlic, finely chopped
 - 15–30 ml (1–2 tbsp) sambal belacan, drained of excess oil, to taste
 - 300 g (2 rice-cooker cups / 360 ml) uncooked jasmine rice, cooked and cooled completely in the fridge overnight
