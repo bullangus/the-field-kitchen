@@ -15,12 +15,15 @@ These are made for sharing in front of the footy or at a party, piled high on a 
 
 ## Ingredients
 
+- 10 chicken wings
+- About 480 ml (2 cups) vegetable oil, for frying
+
+### For the coating
+
 - 65 g (½ cup) plain flour
 - ¼ tsp ground paprika
 - ¼ tsp cayenne pepper
 - ¼ tsp salt
-- 10 chicken wings
-- About 480 ml (2 cups) vegetable oil, for frying
 
 ### For the sauce
 

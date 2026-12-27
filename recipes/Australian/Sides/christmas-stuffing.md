@@ -13,17 +13,25 @@ The secret is the buttery stock reduced with wine and thyme, drizzled in a littl
 
 ## Ingredients
 
+### For the vegetables
+
 - 15 ml (1 tbsp) olive oil
 - 1 large brown onion, finely diced
 - 6 leeks, white parts only, finely diced
 - 4 celery stalks, finely diced
 - 1 small sprig rosemary
 - 3 cloves garlic, peeled and finely chopped
+
+### For the stock
+
 - 125 ml (½ cup) white wine
 - 150 g butter, diced
 - 250 ml (1 cup) chicken stock
+
+### For the stuffing
+
 - 1½ white baguettes, cut into 1.25 cm cubes
-- 1 tbsp chopped thyme
+- 1 tbsp chopped thyme, divided
 - 1 tbsp chopped flat-leaf parsley
 - 1 egg, beaten
 - Salt and pepper

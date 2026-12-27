@@ -16,19 +16,31 @@ Grating your own cheese is the one job everyone wants to skip, and it's the one 
 ## Ingredients
 
 - 450 g (1 lb) cavatappi (corkscrew pasta)
+
+### For the cheese
+
 - 450 g (1 lb) mozzarella, from a block
 - 450 g (1 lb) Colby cheese, from a block
 - 225 g (8 oz) vintage cheddar
+
+### For the seasoning
+
 - 1 tsp salt, or to taste
 - 1 tsp pepper, or to taste
 - 1 tsp garlic powder, or to taste
 - 1 tsp smoked paprika, or to taste
+
+### For the sauce
+
 - 45 g (3 tbsp) butter
 - 24 g (3 tbsp) plain flour
 - 1 can (about 350 ml / 12 oz) evaporated milk (not condensed milk)
 - 480 ml (2 cups) thickened cream
 - 1 good spoonful Dijon mustard
 - A splash of milk, if the sauce is too thick
+
+### To serve
+
 - Sliced spring onions, chives or parsley, to garnish
 
 ## Method

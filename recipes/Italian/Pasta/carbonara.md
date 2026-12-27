@@ -17,6 +17,9 @@ The trick is the heat: the hot pasta goes straight into the yolks in a bowl, off
 - Salt
 - 340 g (12 oz) rigatoni or spaghetti
 - 125 g (4½ oz) guanciale (or pancetta or bacon if you must)
+
+### For the sauce
+
 - 4 large eggs
 - 55 g (2 oz) grated pecorino, plus extra to serve
 - ½ tsp MSG

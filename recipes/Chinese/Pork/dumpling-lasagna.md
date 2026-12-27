@@ -14,6 +14,8 @@ It's the comfort of dumplings without an afternoon of folding. Each little ramek
 
 ## Ingredients
 
+### For the filling
+
 - 450 g (1 lb) pork mince
 - 4 spring onions, thinly sliced, whites and greens
 - 3 cloves garlic, grated
@@ -24,9 +26,12 @@ It's the comfort of dumplings without an afternoon of folding. Each little ramek
 - A splash of rice vinegar
 - ¾ tsp white pepper (or black pepper)
 - ½ tsp MSG
-- 45–60 ml (3–4 tbsp) chicken stock per ramekin
+
+### For the layers
+
 - Wonton or dumpling wrappers
 - A small bowl of water, for dipping the wrappers
+- 45–60 ml (3–4 tbsp) chicken stock per ramekin
 
 ### To finish
 

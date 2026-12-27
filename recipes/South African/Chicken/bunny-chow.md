@@ -32,6 +32,9 @@ The fun is in the serving. Everyone gets their own little cob, filled to the bri
 - 400 g tin chickpeas, rinsed and drained
 - 360 ml (1½ cups) chicken stock or water, or more as needed
 - Salt and pepper
+
+### To serve
+
 - 4 small cob loaves
 
 ## Method

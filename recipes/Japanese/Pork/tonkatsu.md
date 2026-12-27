@@ -15,12 +15,15 @@ The perfect tonkatsu is crisp and golden on the outside, juicy and tender inside
 ## Ingredients
 
 - 4 pork loin steaks (about 150 g each), or chicken thigh fillets or breasts
+- Neutral oil, for frying (2–3 cm deep in the pan)
+
+### For the crumb
+
 - 50 g (⅓ cup) plain flour
 - ½ tsp salt
 - ¼ tsp pepper
 - 2 eggs, beaten
 - 60 g (1 cup) panko breadcrumbs
-- Neutral oil, for frying (2–3 cm deep in the pan)
 
 ### To serve
 

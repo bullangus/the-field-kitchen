@@ -16,22 +16,28 @@ The double fry is what makes them shatter when you bite in, and the peppery salt
 ## Ingredients
 
 - 1 kg (2 lb) chicken wings
+- Vegetable oil, for deep frying
+
+### For the seasoning
+
 - 1 tsp black peppercorns
 - 1 tsp white peppercorns
 - 1 tsp Sichuan peppercorns
 - 1½ tbsp sea salt, plus 2 tsp extra
 - 3 tsp (1 tbsp) garlic powder
 - ½ tsp MSG
-- Vegetable oil, for deep frying
 - ¼ tsp chilli flakes
-- Coconut sriracha or any hot sauce, to serve
-- Lime wedges, to serve (optional)
 
 ### For the batter
 
 - 130 g (1 cup) cornflour
 - 65 g (½ cup) plain flour
 - 375 ml (1½ cups) cold water
+
+### To serve
+
+- Coconut sriracha or any hot sauce, to serve
+- Lime wedges, to serve (optional)
 
 ## Method
 

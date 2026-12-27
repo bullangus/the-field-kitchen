@@ -17,6 +17,9 @@ There's something about a whole roast chicken on the table that makes a meal fee
 ## Ingredients
 
 - 1 whole chicken, about 1.5–1.8 kg (free-range if you can)
+
+### For the herb butter
+
 - 150 g (5.3 oz) unsalted butter, at room temperature
 - 1 lemon
 - 3 cloves garlic

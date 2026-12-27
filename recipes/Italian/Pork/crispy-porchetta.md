@@ -16,6 +16,9 @@ Lifting it from the fridge after a day or two of drying, the skin taut and ready
 ## Ingredients
 
 - 1 pork belly, bone out, skin on, with the loin still attached (a belly without the loin also works; ask your butcher)
+
+### For the marinade
+
 - 4 large sprigs rosemary
 - 12 cloves garlic
 - Zest of 1 lemon

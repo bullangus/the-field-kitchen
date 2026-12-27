@@ -15,11 +15,17 @@ The sauce is rich and creamy, with a gentle warmth from the curry paste and a sq
 ## Ingredients
 
 - 2 chicken thigh fillets, cut into strips
+
+### For the sauce
+
 - 400 ml can coconut milk
 - 95 g (6 tbsp) peanut butter
 - 3–4 tbsp Thai red curry paste
 - 5 ml (1 tsp) lime juice
 - Salt, to taste
+
+### To serve
+
 - Steamed rice, to serve
 
 ## Method

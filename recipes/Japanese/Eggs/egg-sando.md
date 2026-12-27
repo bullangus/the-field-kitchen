@@ -16,8 +16,8 @@ The secret is the texture: finely minced whites folded into a creamy, rich yolk 
 
 ## Ingredients
 
-- 6 slices shokupan (Japanese milk bread)
-- Spreadable butter
+### For the egg salad
+
 - 5 ml (1 tsp) vinegar
 - 5 large eggs
 - 45 ml (3 tbsp) Kewpie mayonnaise
@@ -25,6 +25,11 @@ The secret is the texture: finely minced whites folded into a creamy, rich yolk 
 - ¼ tsp salt
 - ¼ tsp black pepper
 - ½ tsp sugar
+
+### For the sandwiches
+
+- 6 slices shokupan (Japanese milk bread)
+- Spreadable butter
 
 ## Method
 

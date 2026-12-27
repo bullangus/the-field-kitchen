@@ -14,16 +14,27 @@ Every layer has its job, and the anticipation of watching each one set is half t
 
 ## Ingredients
 
+### For the strawberry layer
+
 - Jam rolls (from Coles or Woolworths), sliced, enough to cover the base of the bowl
 - 1 punnet strawberries
 - 1 small wineglass Cointreau
 - 1 packet (85 g) Aeroplane strawberry jelly
+
+### For the blancmange and custard
+
 - 1.1 litres (2 UK pints) milk
 - 4 tsp caster sugar
 - 35 g sachet strawberry blancmange
+- Bird's custard powder, enough to make 600 ml custard
+
+### For the orange layer
+
 - 450 g tin mandarin segments
 - 1 packet (85 g) Aeroplane orange jelly
-- Bird's custard powder, enough to make 600 ml custard
+
+### To finish
+
 - 300 ml thickened cream
 - Flake chocolate, to finish
 - 1 orange

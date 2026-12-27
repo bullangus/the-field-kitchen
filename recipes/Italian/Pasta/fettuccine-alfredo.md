@@ -16,6 +16,9 @@ It's a dish that's all about doing a few simple things well: freshly grated Parm
 ## Ingredients
 
 - 250 g (8 oz) dried fettuccine
+
+### For the sauce
+
 - 42 g (3 tbsp) unsalted butter
 - 1 small eschallot, very finely minced
 - 125 ml (½ cup) thickened or pure cream
