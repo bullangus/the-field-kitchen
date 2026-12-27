@@ -5,7 +5,7 @@ category: Rice
 tags: Spicy
 serves: 4
 time: Prep 20 min · Cook 10 min
-source: https://www.andy-cooks.com/blogs/recipes/chinese-style-fried-rice
+source: Our own
 goes with: Maple Orange Glazed Ham
 leftovers: Keeps in the fridge for up to 2 days. Reheat in a hot wok or frying pan until it's steaming hot all the way through.
 ---
@@ -24,7 +24,7 @@ It's what the last of the Maple Orange Glazed Ham is for, diced and caramelised 
 - 2 eggs, beaten
 - 3–4 cloves garlic, finely chopped
 - 15–30 ml (1–2 tbsp) sambal belacan, drained of excess oil, to taste
-- 370 g (2 cups) uncooked jasmine rice, cooked and cooled completely in the fridge overnight
+- 300 g (2 rice-cooker cups / 360 ml) uncooked jasmine rice, cooked and cooled completely in the fridge overnight
 
 ### For the sauce
 

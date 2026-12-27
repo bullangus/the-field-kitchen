@@ -3376,7 +3376,7 @@ window.FIELD_KITCHEN_INDEX = [
 "cuisine": "Chinese",
 "category": "Rice",
 "url": "chinese/rice/sambal-belacan-fried-rice.html",
-"text": "45 ml (3 tbsp) neutral oil 140 g (1 cup) frozen peas and corn 3 spring onions, thinly sliced, whites and greens kept separate 2 carrots, finely diced 200 g leftover Christmas ham, diced 2 eggs, beaten 3–4 cloves garlic, finely chopped 15–30 ml (1–2 tbsp) sambal belacan, drained of excess oil, to taste 370 g (2 cups) uncooked jasmine rice, cooked and cooled completely in the fridge overnight 15 ml (1 tbsp) light soy sauce 15 ml (1 tbsp) dark soy sauce 1 tsp sugar ¼ tsp MSG Pinch of ground white pepper 15 ml (1 tbsp) sesame oil Extra sambal belacan, to serve Lime wedges, to serve (optional) Spicy Make ahead scallion spring onion",
+"text": "45 ml (3 tbsp) neutral oil 140 g (1 cup) frozen peas and corn 3 spring onions, thinly sliced, whites and greens kept separate 2 carrots, finely diced 200 g leftover Christmas ham, diced 2 eggs, beaten 3–4 cloves garlic, finely chopped 15–30 ml (1–2 tbsp) sambal belacan, drained of excess oil, to taste 300 g (2 rice-cooker cups / 360 ml) uncooked jasmine rice, cooked and cooled completely in the fridge overnight 15 ml (1 tbsp) light soy sauce 15 ml (1 tbsp) dark soy sauce 1 tsp sugar ¼ tsp MSG Pinch of ground white pepper 15 ml (1 tbsp) sesame oil Extra sambal belacan, to serve Lime wedges, to serve (optional) Spicy Make ahead scallion spring onion",
 "meta": "Serves 4 · Prep 20 min · Cook 10 min",
 "intro": "Garlic and sambal hit the smoking oil and the whole kitchen fills with that deep, funky, chilli-and-shrimp-paste smell before the rice even goes in. Ham and egg fried rice with peas, corn and carrots, every grain coated in fiery sambal belacan, and the best thing to do with the leftover Christmas ham. Cook the rice the day before so it's completely cold.",
 "photo": "",
@@ -3471,12 +3471,12 @@ window.FIELD_KITCHEN_INDEX = [
 "u": "ml"
 },
 {
-"t": "370 g (2 cups) uncooked jasmine rice, cooked and cooled completely in the fridge overnight",
+"t": "300 g (2 rice-cooker cups / 360 ml) uncooked jasmine rice, cooked and cooled completely in the fridge overnight",
 "n": "Rice",
 "a": "Pasta, rice & noodles",
 "s": false,
 "p": "\\brice\\b",
-"q": 370.0,
+"q": 300.0,
 "u": "g"
 },
 {
