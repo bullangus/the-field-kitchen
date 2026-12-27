@@ -656,6 +656,9 @@ button:focus-visible, a:focus-visible, [role="tab"]:focus-visible { outline: 2px
 .fav-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .fav-toggle[aria-pressed="true"] svg { fill: currentColor; }
 .is-fav > h3::after, .is-fav > div > a::after { content: " \2665"; color: var(--accent); font-size: 0.6em; vertical-align: 0.25em; }
+.allergens { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--tone-ink); }
+.allergens b, .book-allergens b { font-family: var(--typewriter); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.3em; }
+.book-allergens { font-size: 0.93rem; margin-top: 0.5rem; }
 .cooked { margin: 0.5rem 0 0; font-size: 0.85rem; font-style: italic; color: var(--tone-ink); }
 .chip-fav::before { content: "\2665  "; color: var(--accent); }
 .chip-fav[aria-pressed="true"]::before { color: inherit; }

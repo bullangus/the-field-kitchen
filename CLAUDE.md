@@ -131,6 +131,10 @@ docs/                            GENERATED, wiped and rebuilt each run (.nojekyl
                                    only the dinners that fit. SWAPS (ingredients.py) keeps a dinner in
                                    when what's left out can be substituted ("Swap: tamari for the soy
                                    sauce" on its card); a dish built on it has no swap and drops out.
+                                   AVOID's allergen groups (ALLERGENS in ingredients.py) also give each recipe and
+                                   basic page, and the printed book, a "Contains gluten, dairy and eggs. Check packet
+                                   labels." line, worked out from the main ingredients (not topping options or Make
+                                   It Spicy), so a missed allergen is fixed in AVOID, never typed into a recipe.
                                    When adding an ingredient, check it against AVOID (jars by what they
                                    usually contain: curry paste has shrimp, oyster sauce wheat and soy)
                                    and add a swap if a simple one works.

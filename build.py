@@ -24,7 +24,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from ingredients import AVOID, DIETS, LUNCH_SAVING, SWAPS, FOOD_INFLATION, KEEPS, KEEPS_DEFAULT, PACKS, PRICES_CHECKED, AISLES, BAKERY, DAIRY, DELI, MEAT, PRODUCE, GROCERIES, GROCERY_SUGGESTIONS, INGREDIENTS, NAMES, name_variants, parse_line
+from ingredients import ALLERGENS, AVOID, DIETS, LUNCH_SAVING, SWAPS, FOOD_INFLATION, KEEPS, KEEPS_DEFAULT, PACKS, PRICES_CHECKED, AISLES, BAKERY, DAIRY, DELI, MEAT, PRODUCE, GROCERIES, GROCERY_SUGGESTIONS, INGREDIENTS, NAMES, name_variants, parse_line
 
 ROOT = Path(__file__).parent
 RECIPES = ROOT / "recipes"
@@ -527,6 +527,24 @@ def vt_name(prefix, text):
     return f' style="view-transition-name: {prefix}-{slug(text)}"'
 
 
+def allergens(r):
+    """The ALLERGENS a recipe's main ingredients match (optional toppings and extras aside)."""
+    _, parts = sections(r["body"])
+    names = [parse_line(line)["n"] or "" for line in bullets(parts.get("Ingredients"))]
+    return [label for label, rx in AVOID
+            if label in ALLERGENS and any(re.search(rx, n, re.I) for n in names)]
+
+
+def allergen_line(r, css="allergens"):
+    found = allergens(r)
+    if not found:
+        return ""
+    words = [a.lower() for a in found]
+    listed = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+    # Jars and packets are matched on what they usually contain, so readers check the label.
+    return f'<p class="{css}"><b>Contains</b> {html.escape(listed)}. Check packet labels.</p>'
+
+
 def meta_line(r):
     meta = [f"Serves {html.escape(r['serves'])}"]
     if r.get("time"):
@@ -717,6 +735,7 @@ def recipe_html(r, root="", anchor=None):
   {render(r['body'])}
   {f'<p class="book-leftovers"><b>Leftovers:</b> {inline(r["leftovers"])}</p>' if r.get("leftovers") else ""}
   {goes_with_line(r)}
+  {allergen_line(r, "book-allergens")}
   {source_html(r)}
 </article>"""
 
@@ -1179,6 +1198,7 @@ def recipe_page_html(book, r, prev, nxt):
       {intro_html(intro_md, r, xref)}
       <div class="facts">{facts}</div>
       {f'<div class="tags">{tags}</div>' if tags else ''}
+      {allergen_line(r)}
       <p class="cooked" hidden></p>
       <div class="hero-actions">
         <button type="button" class="pill pill-solid start-cooking" hidden>{svg_icon("play")}Start cooking</button>

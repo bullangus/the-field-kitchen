@@ -561,6 +561,10 @@ AVOID = (
     ("Spicy food", "#spicy"),
 )
 
+# The leave-out groups above that are food allergens: recipe pages and the book list the ones a
+# recipe's main ingredients match ("Contains gluten, dairy and eggs"), so fix a miss in AVOID.
+ALLERGENS = ("Gluten", "Dairy", "Eggs", "Peanuts", "Tree nuts", "Sesame", "Soy", "Fish", "Shellfish")
+
 # Swaps that keep a dinner in a plan when something in it is left out: (leave-out group,
 # shopping name pattern, what to use instead, and optionally the only dinners it works in).
 # A dinner stays if every ingredient it has from a left-out group has a swap, and the plan
