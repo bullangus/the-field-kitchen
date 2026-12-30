@@ -7302,7 +7302,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Small cob loaves",
 "a": "Bakery",
 "s": false,
-"p": "\\bcob loa(f|ves)\\b|\\bcobs?\\b|\\bloa(f\\b|\\bround loaves\\b|\\bcob loaves\\b",
+"p": "\\bcob loa(f|ves)\\b|\\bcobs?\\b|\\bloa(f|ves)\\b|\\bround loaves\\b|\\bcob loaves\\b",
 "q": 4.0,
 "u": null
 }

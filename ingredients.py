@@ -400,7 +400,14 @@ GENERIC_FIRST = {"sweet", "dark", "light", "fresh", "whole", "red", "white", "gr
 def highlight_pattern(pattern):
     """The table pattern plus the telling word of each phrase ("desiccated coconut" ->
     coconut, "chicken thighs" -> chicken), so method steps that say it shorter still link."""
-    alternatives = pattern.split("|")
+    # Split on top-level "|" only, so a group like "loa(f|ves)" stays whole.
+    alternatives, depth, start = [], 0, 0
+    for i, ch in enumerate(pattern):
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if ch == "|" and depth == 0:
+            alternatives.append(pattern[start:i])
+            start = i + 1
+    alternatives.append(pattern[start:])
     extra = []
     for alt in alternatives:
         words = alt.replace(r"\b", "").split()

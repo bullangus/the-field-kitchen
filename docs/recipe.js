@@ -221,14 +221,19 @@
     if (unit === "kg" || unit === "l" || /^litre/.test(unit || "")) return String(Math.round(n * 100) / 100);
     return friendly(n);
   }
-  function scaleLine(text, ratio) {
+  // In method steps, an amount that sets a size rather than how much to use stays put: "a
+  // 45 ml scoop", "a bird (about 1.5 kg) takes 45 minutes", "100 ml at a time", "per ramekin".
+  var FIXED = /^\)?\s*(?:\([^)]*\)\s*)?(?:scoop|takes\b|\d[\d\s–-]*(?:hours?|min)|at a time)|^[^.;]*\b(?:each|per)\b/;
+  function scaleLine(text, ratio, prose) {
     var changed = false;
     // A line that opens with a bare count ("1 whole chicken, about 1.5 kg") scales the
     // count only: later weights describe the size of each one.
     var countOnly = false;
     var out = text.replace(NUMBER, function (match, whole, frac, offset) {
       if (!whole && !frac) return match;
-      var unit = UNIT.exec(text.slice(offset + match.length));
+      var rest = text.slice(offset + match.length), unit = UNIT.exec(rest);
+      // Prose never scales a bare count ("cut into 6 pieces"), only amounts with a unit.
+      if (prose && (!unit || FIXED.test(rest.slice(unit[0].length)))) return match;
       if (offset === 0 && !unit) countOnly = true;
       else if (countOnly || !unit) return match;
       changed = true;
@@ -266,7 +271,20 @@
         text.textContent = result.text;
         li.classList.toggle("scaled", result.changed);
       });
+      // Amounts written into the method and topping steps follow too ("Bring 600 ml of the
+      // milk to the boil"), text node by text node so underlined ingredients and timers stay.
+      if (!proseNodes) {
+        proseNodes = [];
+        [].forEach.call(page.querySelectorAll(".method-panel .step-text, .option ol"), function (el) {
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+          while ((t = walker.nextNode())) if (/\d/.test(t.nodeValue)) proseNodes.push([t, t.nodeValue]);
+        });
+      }
+      proseNodes.forEach(function (pair) {
+        pair[0].nodeValue = ratio === 1 ? pair[1] : scaleLine(pair[1], ratio, true).text;
+      });
     };
+    var proseNodes = null;
     down.addEventListener("click", function () { if (serves > 1) { serves--; apply(); } });
     scaler.querySelector(".scale-up").addEventListener("click", function () { serves++; apply(); });
     if (keeper) {
