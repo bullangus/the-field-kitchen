@@ -1161,6 +1161,16 @@ li.done > .step-num { background: var(--accent); color: var(--paper); }
   .recipe-hero .hero-actions:has(.upvote:not([hidden])) { flex-wrap: wrap; }
   .recipe-hero .hero-actions:has(.upvote:not([hidden])) :is(.start-cooking, .add-to-list) { flex-basis: calc(50% - 0.25rem); }
 }
+/* Small phones can't fit all four on one line either: the same two rows (narrowest: Start
+   cooking alone, then the rest), so the buttons never push the header wider than the screen. */
+@media (max-width: 411px) {
+  .recipe-hero .hero-actions { flex-wrap: wrap; }
+  .recipe-hero .hero-actions :is(.start-cooking, .add-to-list) { flex-basis: calc(50% - 0.25rem); }
+}
+/* The narrowest phones can't fit the Serves and Leftovers steppers side by side. */
+@media (max-width: 359px) {
+  .facts .fact-serves { grid-column: span 2; }
+}
 
 /* Step-by-step cooking view (recipe.js) */
 html.cooking { overflow: hidden; }
