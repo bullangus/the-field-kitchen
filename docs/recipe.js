@@ -660,7 +660,11 @@
     if (popFor) popFor.setAttribute("aria-expanded", "false");
     popFor = null;
   }
-  function wrapFirst(container, rx, index) {
+  // "taken" holds the words already linked in this step: a second "chicken" or "butter" isn't
+  // linked again to a different ingredient.
+  var POT_OF = /\b(pot|pan|saucepan|wok)\b(?: \w+)? (?:of|with) $/i;
+  var bare = function (word) { return word.toLowerCase().replace(/s$/, "").replace(/e$/, ""); };  // orange, oranges; potato, potatoes
+  function wrapFirst(container, rx, index, taken) {
     var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) { return n.parentNode.closest(".ing-ref") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
     });
@@ -668,6 +672,15 @@
     while ((node = walker.nextNode())) {
       var m = new RegExp(rx.source, "i").exec(node.nodeValue);
       if (!m) continue;
+      // "a saucepan of water" is for boiling, not the water in the ingredients.
+      if (/^water$/i.test(m[0]) && POT_OF.test(node.nodeValue.slice(0, m.index))) continue;
+      if (taken) {
+        var word = bare(m[0]);
+        // "the flour" after "Tipo 00 flour" is that flour, not the béchamel's (but "onion" after
+        // "spring onions" is a different one).
+        if (taken.some(function (t) { return t === word || (word === "flour" && / flour$/.test(t)); })) return;
+        taken.push(bare(m[0]));
+      }
       var hit = node.splitText(m.index);
       hit.splitText(m[0].length);
       var ref = document.createElement("button");
@@ -684,9 +697,13 @@
   // Longest match first, so "sunflower oil" is linked whole before a plain "oil" can take its last word.
   steps.forEach(function (s) {
     var text = s.text.textContent;
-    var hitLength = function (li) { var m = patternOf(li).exec(text); return m ? m[0].length : 0; };
-    ingredientsForStep(s).slice().sort(function (a, b) { return hitLength(b) - hitLength(a); })
-      .forEach(function (li) { wrapFirst(s.text, patternOf(li), ingredients.indexOf(li)); });
+    var hit = function (li) { var m = patternOf(li).exec(text); return m ? m[0] : ""; };
+    // Two lines matching the same words: the one whose own text has them ("coconut milk", not
+    // "oil, or coconut cream"; "2 eggs", not "1 egg" for "the eggs") goes first.
+    var own = function (li) { return li.getAttribute("data-original").toLowerCase().indexOf(hit(li).toLowerCase()) !== -1 ? 1 : 0; };
+    var taken = [];
+    ingredientsForStep(s).slice().sort(function (a, b) { return hit(b).length - hit(a).length || own(b) - own(a); })
+      .forEach(function (li) { wrapFirst(s.text, patternOf(li), ingredients.indexOf(li), taken); });
   });
   var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   [].forEach.call(methodPanel.querySelectorAll(".ing-ref"), function (ref) {

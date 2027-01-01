@@ -190,7 +190,7 @@ INGREDIENTS = [
     (r"\bshin ramyun\b", "Shin Ramyun noodles", WORLD, False),
     (r"\binstant ramen\b|\bramen noodles\b", "Instant ramen noodles", PASTA, False),
     (r"\bbread flour\b", "Bread flour", BAKING, False),
-    (r"\btipo 00\b", "Tipo 00 flour", BAKING, False),
+    (r"\btipo 00 flour\b|\btipo 00\b", "Tipo 00 flour", BAKING, False),
     (r"\bgram\b|\bchickpea\b", "Gram (chickpea) flour", WORLD, False),
     (r"\bcornflour\b|\bcornstarch\b|\bpotato starch\b", "Cornflour", BAKING, False),
     (r"\bflour\b", "Plain flour", BAKING, False),
@@ -412,6 +412,12 @@ def link_loose_words(items):
     return items
 
 
+CHICKEN_CUTS = r"(thigh|wing|breast|drumstick|fillet|mince|tenderloin)"
+CHICKEN_KINDS = {"whole", "hot", "roast", "rotisserie", "barbecued", "free-range"}
+DESCRIBING = {"whole", "fresh", "ground", "dark", "light", "sweet", "red", "white", "black", "green", "baby",
+              "desiccated", "self-raising"}
+
+
 def highlight_pattern(pattern):
     """The table pattern plus the telling word of each phrase ("desiccated coconut" ->
     coconut, "chicken thighs" -> chicken), so method steps that say it shorter still link."""
@@ -425,15 +431,17 @@ def highlight_pattern(pattern):
     alternatives.append(pattern[start:])
     extra = []
     for alt in alternatives:
-        words = alt.replace(r"\b", "").split()
-        if len(words) < 2:
-            continue
+        words = alt.replace(r"\b", "").replace(",", "").split()
+        if len(words) < 2 or words[-1] in DESCRIBING:
+            continue  # "cloves, whole": "the whole ham" isn't the cloves
+        if words[-1] == "chicken" and not set(words[:-1]) <= CHICKEN_KINDS:
+            continue  # "butter chicken" sauce: "the chicken" is the meat
         if words[-1] not in GENERIC_LAST:
             extra.append(rf"\b{words[-1]}\b")
         elif words[0] not in GENERIC_FIRST:
             extra.append(rf"\b{words[0]}\b")
-        elif words[0] == "chicken":
-            extra.append(r"\bchicken\b")
+        elif words[0] == "chicken" and re.match(CHICKEN_CUTS, words[-1]):
+            extra.append(r"\bchicken\b")  # "the chicken" is the meat, never the stock
     return "|".join(alternatives + [e for e in extra if e not in alternatives])
 
 
@@ -459,6 +467,10 @@ def parse_line(line):
                 extra = [v for v in name_variants(line) if v not in item["p"].split("|")]
                 if extra:
                     item["p"] = "|".join([item["p"]] + extra)
+                # Yolks and whites are their own line beside whole eggs: link the whole phrase.
+                part = re.search(r"\begg (yolk|white)s?\b", line, re.I)
+                if part:
+                    item["p"] = rf"\begg {part.group(1)}s?\b|\b{part.group(1)}s?\b|" + item["p"]
             break
     else:
         # Unknown ingredient: shop for it by its own words, minus amounts and prep notes.
