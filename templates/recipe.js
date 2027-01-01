@@ -681,8 +681,12 @@
       return;
     }
   }
+  // Longest match first, so "sunflower oil" is linked whole before a plain "oil" can take its last word.
   steps.forEach(function (s) {
-    ingredientsForStep(s).forEach(function (li) { wrapFirst(s.text, patternOf(li), ingredients.indexOf(li)); });
+    var text = s.text.textContent;
+    var hitLength = function (li) { var m = patternOf(li).exec(text); return m ? m[0].length : 0; };
+    ingredientsForStep(s).slice().sort(function (a, b) { return hitLength(b) - hitLength(a); })
+      .forEach(function (li) { wrapFirst(s.text, patternOf(li), ingredients.indexOf(li)); });
   });
   var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   [].forEach.call(methodPanel.querySelectorAll(".ing-ref"), function (ref) {

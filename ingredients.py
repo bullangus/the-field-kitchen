@@ -397,6 +397,21 @@ GENERIC_FIRST = {"sweet", "dark", "light", "fresh", "whole", "red", "white", "gr
                  "curry"}
 
 
+# Of GENERIC_FIRST, words that name the ingredient well enough on their own in a recipe that
+# has only one ingredient starting with them ("coriander, cumin, sesame and mustard seeds").
+LOOSE_FIRST = ("sesame", "peanut", "sunflower")
+
+
+def link_loose_words(items):
+    """Let a bare LOOSE_FIRST word in the method link to the recipe's only ingredient with it."""
+    for item in items:
+        word = (item["n"] or "").lower().split(" ")[0]
+        others = [o for o in items if o is not item and word in (o["n"] or "").lower()]
+        if word in LOOSE_FIRST and not others and rf"\b{word}\b" not in item["p"].split("|"):
+            item["p"] += rf"|\b{word}\b"
+    return items
+
+
 def highlight_pattern(pattern):
     """The table pattern plus the telling word of each phrase ("desiccated coconut" ->
     coconut, "chicken thighs" -> chicken), so method steps that say it shorter still link."""

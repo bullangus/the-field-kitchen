@@ -965,7 +965,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame seeds",
 "a": "Herbs & spices",
 "s": false,
-"p": "\\bsesame seeds\\b",
+"p": "\\bsesame seeds\\b|\\bsesame\\b",
 "q": 6.0,
 "u": "tsp"
 },
@@ -1064,7 +1064,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Peanut oil",
 "a": "Oils & vinegars",
 "s": true,
-"p": "\\bpeanut oil\\b",
+"p": "\\bpeanut oil\\b|\\bpeanut\\b",
 "q": 30.0,
 "u": "ml"
 },
@@ -1172,7 +1172,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame oil",
 "a": "International foods",
 "s": false,
-"p": "\\bsesame oil\\b",
+"p": "\\bsesame oil\\b|\\bsesame\\b",
 "q": 15.0,
 "u": "ml"
 },
@@ -2771,7 +2771,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame seeds",
 "a": "Herbs & spices",
 "s": false,
-"p": "\\bsesame seeds\\b|\\bscallions?\\b|\\bspring onions?\\b",
+"p": "\\bsesame seeds\\b|\\bscallions?\\b|\\bspring onions?\\b|\\bsesame\\b",
 "q": null,
 "u": null
 }
@@ -3167,7 +3167,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Peanut oil",
 "a": "Oils & vinegars",
 "s": true,
-"p": "\\bpeanut oil\\b",
+"p": "\\bpeanut oil\\b|\\bpeanut\\b",
 "q": 45.0,
 "u": "ml"
 },
@@ -3529,7 +3529,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame oil",
 "a": "International foods",
 "s": false,
-"p": "\\bsesame oil\\b",
+"p": "\\bsesame oil\\b|\\bsesame\\b",
 "q": 15.0,
 "u": "ml"
 },
@@ -5429,7 +5429,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame oil",
 "a": "International foods",
 "s": false,
-"p": "\\bsesame oil\\b",
+"p": "\\bsesame oil\\b|\\bsesame\\b",
 "q": 0.5,
 "u": "tsp"
 },
@@ -5769,7 +5769,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame seeds",
 "a": "Herbs & spices",
 "s": false,
-"p": "\\bsesame seeds\\b",
+"p": "\\bsesame seeds\\b|\\bsesame\\b",
 "q": null,
 "u": null
 },
@@ -7368,7 +7368,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame seeds",
 "a": "Herbs & spices",
 "s": false,
-"p": "\\bsesame seeds\\b",
+"p": "\\bsesame seeds\\b|\\bsesame\\b",
 "q": 6.0,
 "u": "tsp"
 },
@@ -7458,7 +7458,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sunflower oil",
 "a": "Oils & vinegars",
 "s": true,
-"p": "\\bsunflower oil\\b",
+"p": "\\bsunflower oil\\b|\\bsunflower\\b",
 "q": 45.0,
 "u": "ml"
 },
@@ -8102,7 +8102,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Peanut butter",
 "a": "Sauces, spreads & stock",
 "s": false,
-"p": "\\bpeanut butter\\b|\\bbutter\\b",
+"p": "\\bpeanut butter\\b|\\bbutter\\b|\\bpeanut\\b",
 "q": 95.0,
 "u": "g"
 },
@@ -9386,7 +9386,7 @@ window.FIELD_KITCHEN_INDEX = [
 "n": "Sesame oil",
 "a": "International foods",
 "s": false,
-"p": "\\bsesame oil\\b",
+"p": "\\bsesame oil\\b|\\bsesame\\b",
 "q": 5.0,
 "u": "ml"
 }

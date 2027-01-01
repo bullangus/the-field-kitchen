@@ -24,7 +24,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from ingredients import ALLERGENS, AVOID, DIETS, LUNCH_SAVING, SWAPS, FOOD_INFLATION, KEEPS, KEEPS_DEFAULT, PACKS, PRICES_CHECKED, AISLES, BAKERY, DAIRY, DELI, MEAT, PRODUCE, GROCERIES, GROCERY_SUGGESTIONS, INGREDIENTS, NAMES, name_variants, parse_line
+from ingredients import ALLERGENS, AVOID, DIETS, LUNCH_SAVING, SWAPS, FOOD_INFLATION, KEEPS, KEEPS_DEFAULT, PACKS, PRICES_CHECKED, AISLES, BAKERY, DAIRY, DELI, MEAT, PRODUCE, GROCERIES, GROCERY_SUGGESTIONS, INGREDIENTS, NAMES, link_loose_words, name_variants, parse_line
 
 ROOT = Path(__file__).parent
 RECIPES = ROOT / "recipes"
@@ -608,7 +608,7 @@ def search_index(book, basics):
                         "basic": bool(r.get("basic")),
                         "minutes": plan_minutes(r), "fried": deep_fried(r),
                         "keeps": keeps_days(r), "keepsWhat": keeps_info(r)[1].lower(), "labels": r["labels"],
-                        "ingredients": [parse_line(line) for line in bullets(parts.get("Ingredients"))],
+                        "ingredients": link_loose_words([parse_line(line) for line in bullets(parts.get("Ingredients"))]),
                         "options": [{"name": name, "ingredients": [parse_line(line) for line in bullets(md)]}
                                     for name, md in extra_options(parts)]})
     # The shopping list sorts items typed straight onto it with the same rules as recipe lines.
